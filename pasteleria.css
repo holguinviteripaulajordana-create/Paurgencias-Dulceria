@@ -1,0 +1,116 @@
+:root {
+  --color-primario: #f8c8dc;
+  --color-secundario: #fddde6;
+  --color-fondo: #fffafc;
+  --color-footer: #d8a7b1;
+  --color-texto: #5c4b51;
+}
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.contenedor-grid {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "menu content"
+    "footer footer";
+  grid-template-columns: 1fr 3fr;
+  gap: 15px;
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Estilos por área */
+.item {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.item-header {
+  grid-area: header;
+  background-color: var(--color-primario);
+  text-align: center;
+  font-size: 2rem;
+}
+
+.item-menu {
+  grid-area: menu;
+  background-color: var(--color-secundario);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.item-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.item-menu li {
+  margin: 10px 0;
+}
+
+.item-menu a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: bold;
+}
+
+.item-content {
+  grid-area: content;
+  background-color: #ffffff;
+}
+
+.contenido-flex {
+  display: flex;
+  gap: 20px;
+}
+
+.columna {
+  flex: 1;
+}
+
+.item-aside {
+  grid-area: aside;
+  display: none;
+}
+
+.item-footer {
+  grid-area: footer;
+  background-color: var(--color-footer);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.redes {
+  margin-top: 10px;
+}
+
+.redes a {
+  margin: 0 10px;
+}
+
+@media (max-width: 768px) {
+  .contenedor-grid {
+    grid-template-areas:
+      "header"
+      "menu"
+      "content"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+
+  .contenido-flex {
+    flex-direction: column;
+  }
+
+  .item-menu, .item-content, .item-header, .item-footer {
+    text-align: center;
+  }
+}
